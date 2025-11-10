@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天工云服务目录（2024版）价格计算器</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>天工云服务目录（2024年版）价格计算器</h1>
+      <p class="subtitle">支持规格选择与自定义规格，自动计算年价（元/年）</p>
+    </header>
+
+    <main class="container">
+      <section class="adder">
+        <div class="row">
+          <label>分类</label>
+          <select id="categorySelect"></select>
+        </div>
+        <div class="row">
+          <label>资源</label>
+          <select id="resourceSelect"></select>
+        </div>
+        <div class="row">
+          <label>服务子类(一级)</label>
+          <input id="level1Input" type="text" placeholder="例如：计算机服务" />
+        </div>
+        <div class="row">
+          <label>服务子类(二级)</label>
+          <input id="level2Input" type="text" placeholder="例如：虚拟机" />
+        </div>
+        <div class="row" id="specContainer" hidden></div>
+        <div class="row" id="unitContainer">
+          <label>数量/容量</label>
+          <input id="quantityInput" type="number" step="1" min="0" value="1" />
+          <span id="unitLabel"></span>
+        </div>
+        <div class="row">
+          <label>操作系统</label>
+          <select id="osSelect">
+            <option value="/">/</option>
+            <option value="windows server 2016">windows server 2016</option>
+            <option value="龙蜥">龙蜥</option>
+            <option value="Linux">Linux</option>
+            <option value="Windows">Windows</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>使用时长</label>
+          <input id="yearsInput" type="number" step="0.01" min="0" value="1" style="flex: 0 1 auto; max-width: 100px;" />
+          <select id="durationUnit" style="flex: 0 1 auto; max-width: 80px;">
+            <option value="year">年</option>
+            <option value="month">月</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>备注</label>
+          <input id="noteInput" type="text" placeholder="可选" />
+        </div>
+        <div class="row actions">
+          <button id="addItemBtn">加入清单</button>
+        </div>
+      </section>
+
+      <section class="list">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+          <h2 style="margin: 0;">清单</h2>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <input type="file" id="importFileInput" accept=".csv,.xlsx,.xls,.json" style="display: none;" />
+            <button id="importBtn" style="padding: 6px 12px; font-size: 12px;">导入文件(Excel/JSON)</button>
+          </div>
+        </div>
+        <div style="margin-bottom: 8px; display: flex; gap: 8px; align-items: center;">
+          <input type="checkbox" id="selectAllCheckbox" />
+          <label for="selectAllCheckbox" style="color: var(--muted); font-size: 13px; cursor: pointer;">全选</label>
+          <button id="batchDeleteBtn" class="danger" style="display: none;">批量删除</button>
+        </div>
+        <table class="items-table">
+          <thead>
+            <tr>
+              <th style="width: 30px;"></th>
+              <th>#</th>
+              <th>分类</th>
+              <th>资源</th>
+              <th>规格/说明</th>
+              <th>数量</th>
+              <th>单价(元/年)</th>
+              <th>小计(元/年)</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="itemsTbody"></tbody>
+          <tfoot>
+            <tr>
+              <td colspan="7" class="right">合计</td>
+              <td id="grandTotal" class="right">0.00</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+        <div class="export-actions">
+          <button id="exportAllBtn">导出(Excel+JSON)</button>
+          <button id="printBtn">打印/保存PDF</button>
+          <button id="clearBtn" class="danger">清空清单</button>
+        </div>
+        <div id="selectedItemsTotal" style="margin-top: 8px; color: var(--muted); font-size: 12px; display: none;">
+          已选择项目小计: <span id="selectedTotalAmount">0.00</span> 元
+        </div>
+      </section>
+    </main>
+
+      <section class="container" style="display:none">
+        <div class="adder" style="grid-column: 1 / -1; display:flex; gap:12px; align-items:center; flex-wrap: wrap;">
+          <label style="width:auto;">税率</label>
+          <input id="taxRateInput" type="number" step="0.01" min="0" value="0" style="max-width:120px;" />
+          <span style="color:#8ea0c0;font-size:12px;">示例：0.06 表示6%</span>
+          <label style="width:auto; margin-left: 20px;">
+            <input type="checkbox" id="showTaxFreeCheckbox" />
+            <span style="color:#8ea0c0;font-size:12px; margin-left: 4px;">显示不含税价格</span>
+          </label>
+        </div>
+      </section>
+
+    <footer class="app-footer">
+      <small>注：如标注“其它规格”，可选择自定义规格，按给定单价公式计算。</small>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+
+
